@@ -40,7 +40,16 @@ font <- c("Merriweather Sans", "Permanent Marker", "Tillana")
 huito_fonts(font)
 ```
 
-# Labels 
+# Load package and fonts
+
+```{r}
+library(huito)
+
+font <- c("Merriweather Sans", "Permanent Marker", "Tillana")
+huito_fonts(font)
+```
+
+# Label design
 
 ```{r}
 label <- fb %>%
@@ -49,60 +58,43 @@ label <- fb %>%
                , border_width = 1.5
                ) %>%
   include_image(
-    value = "https://doctoradofisica.uni.edu.pe/wp-content/uploads/2024/01/d123d3.webp"
+    value = "https://inkaverse.com/img/inkaverse.png"
     , size = c(3, 3)
     , position = c(1.6, 9.5)
-    ) %>% 
-  include_image(
-    value = "https://huito.inkaverse.com/img/scale.pdf"
-    , size = c(5, 1)
-    , position = c(2.6, 8.5)
     ) %>% 
   include_barcode(
     value = "qrcode"
     , size = c(5, 5)
     , position = c(2.6, 5.5)
     ) %>% 
-  include_text(value = "plots"
+  include_text(value = "ID"
                , position = c(4.4, 9.5)
                , size = 16
                , color = "black"
                , font = font[3]
                ) %>% 
-  include_text(value = "factor1"
+  include_text(value = "factor"
                , position = c(2.6, 2.6)
                , size = 16
                , color = "blue"
                , font = font[1]
-               , prefix = "Factor: "
-               ) %>% 
-  include_text(value = "factor2"
-               , position = c(2.6, 1.8)
-               , size = 15
-               , color = "red"
-               , font = font[1]
-               , prefix = "Factor: "
                ) %>% 
   include_image(
     value = "https://huito.inkaverse.com/img/scale.pdf"
     , size = c(5, 1)
     , position = c(2.6, 0.9)
-    , opts = 'image_convert(type = "Grayscale")'
     ) 
 
 label %>% label_print(mode = "preview")
 ```
 
-# Labels to print
+# Label export
 
 ```{r}
-#| eval: false
-
 label %>% 
   label_print(mode = "complete"
-              , filename = "files/labels"
-              # , paper = c(100, 100)
-              , units = "cm"
-              )
+              , filename = "labels"
+              , paper = c(21, 29.7)
+              , units = "cm")
 ```
 
